@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Eduarda S. Martins | Psicanálise Online</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&family=Manrope:wght@400;500;600;700&family=La+Belle+Aurore&family=Special+Elite&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a2819',
+                        'primary-container': '#2f3e2e',
+                        'primary-fixed-dim': '#bacbb6',
+                        surface: '#faf9f5',
+                        'surface-container': '#efeeea',
+                        'surface-container-low': '#f4f4f0',
+                        'surface-container-high': '#e9e8e4',
+                        'surface-container-highest': '#e3e2df',
+                        'on-surface': '#1b1c1a',
+                        'on-surface-variant': '#444842',
+                        secondary: '#5f5e5e',
+                        outline: '#747871',
+                        'outline-variant': '#c4c8c0',
+                        olive: '#556b2f',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        headline: ['Epilogue', 'sans-serif'],
+                        script: ['La Belle Aurore', 'cursive'],
+                        typewriter: ['Special Elite', 'serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        .paper-texture {
+            background-color: #f5f2e9;
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+        }
+
+        .halftone {
+            filter: contrast(150%) grayscale(100%);
+            position: relative;
+        }
+        
+        .halftone::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 3px 3px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .torn-paper-card {
+            clip-path: polygon(0% 0%, 100% 2%, 98% 95%, 80% 98%, 60% 94%, 40% 100%, 20% 96%, 0% 98%);
+        }
+
+        .organic-blob {
+            clip-path: polygon(10% 25%, 35% 10%, 70% 15%, 90% 30%, 95% 60%, 80% 85%, 45% 95%, 15% 80%, 5% 50%);
+        }
+
+        .tape-effect {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100px;
+            height: 30px;
+            transform: rotate(-3deg);
+        }
+
+        .folder-tab {
+            clip-path: polygon(0% 100%, 10% 0%, 90% 0%, 100% 100%);
+        }
+
+        .scribble-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 0.8s ease-in-out;
+        }
+
+        .group:hover .scribble-path {
+            stroke-dashoffset: 0;
+        }
+
+        .nav-link-underline {
+            position: relative;
+        }
+        
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-underline:hover::after {
+            width: 100%;
+        }
+
+        .note-card {
+            transition: transform 0.3s ease, z-index 0s;
+        }
+        .note-card:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="bg-surface text-primary font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-transparent py-8">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-4xl font-bold tracking-tight font-script text-white transition-colors" id="logo">
+                ME
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#home" class="nav-link-underline font-bold text-xs uppercase tracking-widest text-white transition-colors">Home</a>
+                <a href="#sobre" class="nav-link-underline font-bold text-sm uppercase tracking-widest text-white/80 hover:text-white transition-colors">Quem Sou Eu</a>
+                <a href="#atendimento" class="nav-link-underline font-bold text-sm uppercase tracking-widest text-white/80 hover:text-white transition-colors">Atendimento</a>
+                
+                <a href="https://wa.me/5516997277663" target="_blank" class="group relative inline-block">
+                    <span class="relative z-10 border-2 border-white text-white px-8 py-2 font-bold transition-all text-sm uppercase tracking-widest hover:bg-white hover:text-primary inline-block" id="nav-cta">
+                        Agendar
+                    </span>
+                    <svg class="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none overflow-visible opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path d="M2,2 Q50,0 98,2 T98,38 T2,38 T2,2" fill="none" stroke="currentColor" stroke-width="1.5" class="scribble-path text-white" id="nav-scribble"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white transition-colors" id="menu-toggle">
+                <i data-lucide="menu" size="28"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center p-8">
+            <div class="flex flex-col items-center gap-10">
+                <a href="#home" class="mobile-link text-3xl font-headline text-primary uppercase tracking-tighter">Home</a>
+                <a href="#sobre" class="mobile-link text-3xl font-headline text-primary uppercase tracking-tighter">Quem Sou Eu</a>
+                <a href="#atendimento" class="mobile-link text-3xl font-headline text-primary uppercase tracking-tighter">Atendimento</a>
+                <a href="https://wa.me/5516997277663" target="_blank" class="border-2 border-primary text-primary px-10 py-5 font-bold uppercase tracking-widest text-center text-lg">
+                    Agendar agora
+                </a>
+                <button id="menu-close" class="mt-10 text-secondary uppercase tracking-[0.2em] font-bold text-xs border-b border-secondary pb-1">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.ibb.co/ymg9gGNP/banner-site.png" alt="Banner" class="w-full h-full object-cover object-[70%_center] md:object-center">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] text-white uppercase mb-8">
+                    Se entender<br>
+                    de verdade<br>
+                    <span class="font-script normal-case tracking-normal text-white/90 text-4xl md:text-6xl block mt-2">muda tudo.</span>
+                </h1>
+                <div class="max-w-lg">
+                    <p class="text-lg md:text-xl text-white/80 mb-10 leading-relaxed font-medium">
+                        Um espaço de escuta para compreender suas emoções, seus vínculos e construir novas formas de se relacionar consigo mesma e com os outros.
+                    </p>
+                    <div class="flex flex-wrap gap-6 items-center">
+                        <a href="https://wa.me/5516997277663" target="_blank" class="group relative inline-block">
+                            <span class="relative z-10 bg-white text-primary px-10 py-4 font-bold text-sm hover:bg-gray-200 transition-all uppercase tracking-widest inline-block">
+                                Agendar Sessão
+                            </span>
+                            <svg class="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none overflow-visible opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                <path d="M2,2 Q50,0 98,2 T98,38 T2,38 T2,2" fill="none" stroke="white" stroke-width="1.5" class="scribble-path"></path>
+                            </svg>
+                        </a>
+                        <a href="#sobre" class="flex items-center gap-2 font-bold text-white uppercase tracking-widest hover:translate-x-2 transition-all text-sm">
+                            Conheça o processo <i data-lucide="arrow-right" size="18"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Complaints (Post-its) Section -->
+    <section class="bg-surface py-24 md:py-32 px-6 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <h2 class="font-headline text-4xl md:text-5xl text-primary tracking-tighter mb-16">Talvez você esteja:</h2>
+
+            <div class="flex flex-wrap justify-center gap-8 md:gap-12 px-4">
+                <div class="bg-[#fdf9e1] p-6 md:p-8 shadow-lg w-full md:w-72 min-h-[160px] md:min-h-[180px] flex items-center justify-center text-center border border-black/5 torn-paper-card relative note-card" style="transform: rotate(-2deg);">
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-black/5 opacity-50"></div>
+                    <p class="font-script text-xl md:text-2xl lg:text-3xl text-primary leading-tight">Se sentindo emocionalmente cansada nas suas relações</p>
+                </div>
+                <div class="bg-[#f0f7f0] p-6 md:p-8 shadow-lg w-full md:w-72 min-h-[160px] md:min-h-[180px] flex items-center justify-center text-center border border-black/5 torn-paper-card relative note-card" style="transform: rotate(3deg);">
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-black/5 opacity-50"></div>
+                    <p class="font-script text-xl md:text-2xl lg:text-3xl text-primary leading-tight">Se envolvendo, se entregando… e se frustrando depois</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 shadow-lg w-full md:w-72 min-h-[160px] md:min-h-[180px] flex items-center justify-center text-center border border-black/5 torn-paper-card relative note-card" style="transform: rotate(-3deg);">
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-black/5 opacity-50"></div>
+                    <p class="font-script text-xl md:text-2xl lg:text-3xl text-primary leading-tight">Com dificuldade de se posicionar ou colocar limites</p>
+                </div>
+                <div class="bg-[#fdf9e1] p-6 md:p-8 shadow-lg w-full md:w-72 min-h-[160px] md:min-h-[180px] flex items-center justify-center text-center border border-black/5 torn-paper-card relative note-card" style="transform: rotate(2deg);">
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-black/5 opacity-50"></div>
+                    <p class="font-script text-xl md:text-2xl lg:text-3xl text-primary leading-tight">Ansiosa, sobrecarregada ou com pensamentos que não param</p>
+                </div>
+                <div class="bg-[#f0f7f0] p-6 md:p-8 shadow-lg w-full md:w-72 min-h-[160px] md:min-h-[180px] flex items-center justify-center text-center border border-black/5 torn-paper-card relative note-card" style="transform: rotate(-4deg);">
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-black/5 opacity-50"></div>
+                    <p class="font-script text-xl md:text-2xl lg:text-3xl text-primary leading-tight">Tentando entender por que certas situações continuam se repetindo</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-20">
+                <p class="font-headline text-2xl md:text-4xl text-primary tracking-tight leading-tight">
+                    Se algo disso fez sentido, você não precisa lidar com tudo isso sozinha.
+                </p>
+            </div>
+        </div>
+
+        <div class="absolute top-1/4 -left-20 w-64 h-64 bg-green-900/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-green-900/5 rounded-full blur-3xl pointer-events-none"></div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="bg-surface py-24 md:py-40 px-6 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-4">
+                    <h2 class="font-headline text-4xl md:text-6xl text-primary leading-tight tracking-tighter mb-8">
+                        Como a terapia pode te ajudar?
+                    </h2>
+                    <p class="text-secondary text-lg leading-relaxed mb-8">
+                        A terapia oferece um espaço seguro para explorar as camadas mais profundas da sua psique, transformando dor em compreensão.
+                    </p>
+                </div>
+                
+                <div class="lg:col-span-8 grid md:grid-cols-1 gap-px bg-gray-100 border border-gray-100">
+                    <!-- Item 1 -->
+                    <div class="bg-surface p-6 md:p-16 group hover:bg-primary-container transition-colors duration-500 relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row gap-4 md:gap-8 md:items-start relative z-10">
+                            <span class="font-headline text-3xl md:text-7xl font-extrabold text-gray-200 group-hover:text-white/20 transition-colors leading-none">01</span>
+                            <div class="flex-1">
+                                <h3 class="font-headline text-xl md:text-3xl text-primary group-hover:text-white mb-4 md:mb-6 uppercase tracking-tight">Autoconhecimento</h3>
+                                <p class="text-secondary group-hover:text-white/80 text-lg leading-relaxed max-w-xl">
+                                    Entender as origens dos seus comportamentos e sentimentos, permitindo escolhas mais conscientes e autênticas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="bg-surface p-6 md:p-16 group hover:bg-primary-container transition-colors duration-500 relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row gap-4 md:gap-8 md:items-start relative z-10">
+                            <span class="font-headline text-3xl md:text-7xl font-extrabold text-gray-200 group-hover:text-white/20 transition-colors leading-none">02</span>
+                            <div class="flex-1">
+                                <h3 class="font-headline text-xl md:text-3xl text-primary group-hover:text-white mb-4 md:mb-6 uppercase tracking-tight">Alívio Emocional</h3>
+                                <p class="text-secondary group-hover:text-white/80 text-lg leading-relaxed max-w-xl">
+                                    Encontrar formas saudáveis de lidar com a ansiedade, o estresse e as pressões do cotidiano através da elaboração psíquica.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="bg-surface p-6 md:p-16 group hover:bg-primary-container transition-colors duration-500 relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row gap-4 md:gap-8 md:items-start relative z-10">
+                            <span class="font-headline text-3xl md:text-7xl font-extrabold text-gray-200 group-hover:text-white/20 transition-colors leading-none">03</span>
+                            <div class="flex-1">
+                                <h3 class="font-headline text-xl md:text-3xl text-primary group-hover:text-white mb-4 md:mb-6 uppercase tracking-tight">Relacionamentos</h3>
+                                <p class="text-secondary group-hover:text-white/80 text-lg leading-relaxed max-w-xl">
+                                    Melhorar a qualidade dos seus vínculos, estabelecendo limites saudáveis e comunicando suas necessidades de forma clara.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Sou Eu Section - Scrapbook/Collage Style -->
+    <section id="sobre" class="w-full paper-texture py-24 md:py-40 px-6 relative overflow-hidden">
+        <!-- Soft Natural Lighting Overlay -->
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-tr from-black/5 via-transparent to-white/10 z-10"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-0">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+                
+                <!-- Left Side: Photos emerging from the top of the Folder -->
+                <div class="lg:col-span-7 relative flex items-center justify-center lg:justify-start pt-20 lg:pt-60">
+                    
+                    <div class="relative w-full max-w-md">
+                        <!-- Photos Container - Emerging from behind the top of the folder -->
+                        <div class="absolute bottom-[40%] lg:bottom-[60%] left-0 w-full z-0 flex flex-col items-center lg:items-start lg:pl-10">
+                            <!-- Top Photo: Olive Filter, Worn Frame -->
+                            <div class="relative z-10 w-full max-w-[200px] md:max-w-[280px] mb-[-100px] md:mb-[-140px] ml-[-40px] md:ml-[-20px] transition-transform duration-500 hover:rotate-0" style="transform: rotate(-8deg);">
+                                <div class="bg-black p-2 shadow-2xl border-2 border-black/20 relative overflow-hidden">
+                                    <div class="halftone grayscale brightness-110 contrast-125">
+                                        <img 
+                                          src="https://i.ibb.co/mCbgQ3NP/IMG-3608.jpg" 
+                                          alt="Maria Eduarda" 
+                                          class="w-full h-60 object-cover mix-blend-overlay opacity-90"
+                                        >
+                                        <div class="absolute inset-0 bg-olive/20 mix-blend-color"></div>
+                                    </div>
+                                </div>
+                                <div class="tape-effect -top-4 left-1/2 -translate-x-1/2 opacity-40 scale-75"></div>
+                            </div>
+
+                            <!-- Bottom Photo: Torn Edge -->
+                            <div class="relative z-20 w-full max-w-[220px] md:max-w-[300px] ml-[60px] md:ml-[40px] transition-transform duration-500 hover:rotate-0" style="transform: rotate(6deg);">
+                                <div class="torn-paper-card bg-white p-2 shadow-xl overflow-hidden">
+                                    <div class="halftone grayscale">
+                                        <img 
+                                          src="https://i.ibb.co/9kTFCXSH/IMG-3606.jpg" 
+                                          alt="Maria Eduarda Reading" 
+                                          class="w-full h-72 object-cover"
+                                        >
+                                    </div>
+                                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/40 px-3 py-1 text-white font-serif text-[10px] tracking-widest uppercase backdrop-blur-sm">
+                                        FREUD
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Olive Folder with Tabs - The Anchor at the bottom -->
+                        <div class="relative z-30 w-full">
+                            <!-- Folder Tabs -->
+                            <div class="flex gap-1 ml-4 relative z-0">
+                                <div class="folder-tab bg-[#2f3e2e] text-white px-6 py-2 text-[10px] font-bold tracking-widest shadow-sm">
+                                    QUEM
+                                </div>
+                                <div class="folder-tab bg-[#2f3e2e] text-white px-6 py-2 text-[10px] font-bold tracking-widest shadow-sm" style="transform: translateY(2px);">
+                                    SOU
+                                </div>
+                                <div class="folder-tab bg-[#2f3e2e] text-white px-6 py-2 text-[10px] font-bold tracking-widest shadow-sm" style="transform: translateY(4px);">
+                                    EU?
+                                </div>
+                            </div>
+                            
+                            <!-- Main Folder Face -->
+                            <div class="bg-[#2f3e2e] p-10 shadow-2xl relative z-10 border-t border-white/10">
+                                <div class="space-y-4 text-white/90">
+                                    <h3 class="font-serif text-2xl md:text-3xl font-bold border-b border-white/20 pb-4">
+                                        Maria Eduarda S. Martins
+                                    </h3>
+                                    <div class="space-y-1">
+                                        <p class="font-serif text-lg italic opacity-80">Psicóloga clínica</p>
+                                        <p class="font-serif text-sm tracking-widest opacity-60">CRP — 06/220437</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Texture Overlay for Folder -->
+                                <div class="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/leather.png')]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Typewriter Bio & Handwriting Location -->
+                <div class="lg:col-span-5 space-y-12">
+                    <div class="bg-white/40 p-6 md:p-10 shadow-sm border border-black/5 relative">
+                        <div class="font-typewriter text-lg md:text-xl text-primary leading-relaxed space-y-6">
+                            <p>
+                                Sou Maria Eduarda, psicóloga clínica (CRP 06/220437), com atuação voltada para o cuidado emocional e compreensão dos vínculos.
+                            </p>
+                            <p>
+                                Meu trabalho é oferecer um espaço seguro, ético e acolhedor, onde você possa falar livremente sobre o que sente, sem julgamentos.
+                            </p>
+                            <p>
+                                Minha escuta é orientada pela psicanálise, buscando compreender não apenas o que aparece, mas também o que se repete, o que se cala e o que atravessa a sua história de forma mais profunda.
+                            </p>
+                            <p>
+                                Acredito na terapia como um processo de construção: onde você pode entender sua história, seus padrões e, aos poucos, criar novas formas de existir e se relacionar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pl-4">
+                        <p class="font-script text-3xl md:text-4xl text-olive leading-tight">
+                            Atualmente atuo com atendimentos on-line para todo o Brasil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="py-24 md:py-40 px-6 bg-primary relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10 text-center mb-20">
+            <h2 class="font-headline text-4xl md:text-7xl text-white mb-6 tracking-tighter">Minha Abordagem</h2>
+            <p class="text-white/60 text-xl max-w-2xl mx-auto">Um processo artesanal, focado na singularidade de cada história.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+            <!-- Card 1 -->
+            <div class="note-card bg-[#fcfcfc] p-6 md:p-10 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col items-center text-center border border-black/5 torn-paper-card" style="transform: rotate(-1.5deg);">
+                <div class="mt-2 md:mt-6 scale-75 md:scale-100 text-[#ffd700]">
+                    <i data-lucide="sparkles" size="64"></i>
+                </div>
+                <h3 class="font-script text-4xl text-primary mb-6 mt-4">Escuta Atenta</h3>
+                <p class="text-secondary leading-relaxed">Um espaço livre de julgamentos, onde cada palavra importa e cada silêncio comunica algo precioso.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="note-card bg-[#fcfcfc] p-6 md:p-10 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col items-center text-center border border-black/5 torn-paper-card" style="transform: rotate(1.2deg);">
+                <div class="mt-2 md:mt-6 scale-75 md:scale-100 text-[#ffd700]">
+                    <i data-lucide="message-circle" size="64"></i>
+                </div>
+                <h3 class="font-script text-4xl text-primary mb-6 mt-4">Processo Analítico</h3>
+                <p class="text-secondary leading-relaxed">Um caminho contínuo de autodescoberta, onde a fala é a ferramenta principal para a cura.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="note-card bg-[#fcfcfc] p-6 md:p-10 shadow-2xl relative overflow-hidden min-h-[400px] flex flex-col items-center text-center border border-black/5 torn-paper-card" style="transform: rotate(-0.8deg);">
+                <div class="mt-2 md:mt-6 scale-75 md:scale-100 text-[#ffd700]">
+                    <i data-lucide="flower" size="64"></i>
+                </div>
+                <h3 class="font-script text-4xl text-primary mb-6 mt-4">Resultados Práticos</h3>
+                <p class="text-secondary leading-relaxed">Maior clareza mental, autonomia emocional e relacionamentos mais autênticos e saudáveis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedbacks Section - Corkboard Style -->
+    <section class="py-24 md:py-40 px-6 relative overflow-hidden bg-[#f0f4f0]">
+        <!-- Corkboard Texture Overlay -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cork-board.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10 text-center px-8">
+            <div class="mb-20 text-center">
+                <h2 class="font-script text-primary text-5xl md:text-7xl tracking-normal">feedback</h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-10 md:gap-16">
+                <!-- Feedback 1 -->
+                <div class="bg-[#fdf9e1] p-8 md:p-10 shadow-xl w-full md:w-[340px] min-h-[380px] flex flex-col items-center justify-center text-center relative border border-black/5" style="transform: rotate(-2deg);">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/20 border border-white/10 rotate-[1deg] opacity-60"></div>
+                    <p class="font-script text-xl text-primary leading-snug mb-6">"Oii, queria falar com você sobre esse tempo em que está me acompanhando, tenho me sentido muito acolhida e segura nas sessões, isso tem feito muita diferença pra mim. Admiro muito sua forma de conduzir, sempre com sensibilidade e respeito ao meu tempo. Percebo que estou evoluindo e entendendo melhor meus sentimentos e minhas necessidades, e sei que isso tem relação direta com o seu trabalho. Sou muito grata pelo cuidado e pela escuta, muito obrigada!"</p>
+                    <span class="font-headline text-[10px] tracking-widest text-primary/40 uppercase italic">- paciente</span>
+                </div>
+                <!-- Feedback 2 -->
+                <div class="bg-[#f0f7f0] p-8 md:p-10 shadow-xl w-full md:w-[340px] min-h-[380px] flex flex-col items-center justify-center text-center relative border border-black/5" style="transform: rotate(2deg);">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/20 border border-white/10 rotate-[-1deg] opacity-60"></div>
+                    <p class="font-script text-xl text-primary leading-snug mb-6">"Essa avaliação é pessoal, ou seja, vale apenas para o meu caso. Após 70 anos bem vividos, recebi uma suspeita de neurodivergência e resolvi fazer terapia, entre outras coisas em andamento. Penso que a Maria Eduarda (querida) foi muito habilidosa, pois tenho mais de 70 anos de \"máscara social\", e fica bem difícil identificar o que está oculto sob essas inúmeras máscaras. A terapeuta deu tempo ao tempo e sinto que, cada vez mais, estamos conseguindo trazer uma face \"real\" mais para a superfície. O sentimento de alívio interior é o que de melhor tenho tirado desses meses de terapia."</p>
+                    <span class="font-headline text-[10px] tracking-widest text-primary/40 uppercase italic">- paciente</span>
+                </div>
+                <!-- Feedback 3 -->
+                <div class="bg-white p-8 md:p-10 shadow-xl w-full md:w-[340px] min-h-[380px] flex flex-col items-center justify-center text-center relative border border-black/5" style="transform: rotate(-1deg);">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/20 border border-white/10 rotate-[2deg] opacity-60"></div>
+                    <p class="font-script text-xl text-primary leading-snug mb-6">"Ma, só queria te agradecer por todo o apoio nesses últimos tempos. Muitas vezes chego nas sessões com a cabeça cheia, e saio mais leve, com a sensação de que não estou sozinha nesse processo. Você tem sido essencial para eu aprender a me ouvir mais e encontrar um equilíbrio que parecia distante. Hoje eu percebo o quanto a terapia se tornou essencial pra mim. Não me vejo mais sem esse espaço, sem as nossas conversas e reflexões."</p>
+                    <span class="font-headline text-[10px] tracking-widest text-primary/40 uppercase italic">- paciente</span>
+                </div>
+                <!-- Feedback 4 -->
+                <div class="bg-[#fdf9e1] p-8 md:p-10 shadow-xl w-full md:w-[340px] min-h-[380px] flex flex-col items-center justify-center text-center relative border border-black/5" style="transform: rotate(3deg);">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/20 border border-white/10 rotate-[-2deg] opacity-60"></div>
+                    <p class="font-script text-xl text-primary leading-snug mb-6">"Minha terapia está me ajudando a amadurecer minha saúde emocional e psicológica. Mudanças que comecei a perceber com poucos meses em que estamos nesta jornada. Em nossas sessões, seus aconselhamentos e guia pelo caminho do autoconhecimento reforçam ainda mais o aprofundamento e compreensão das marcas que o passado deixou e qual a necessidade de tratá-las. Como profissional, eu a vejo como uma pessoa que está mais do que disposta a ajudar seus pacientes, com paciência. Só tenho a lhe agradecer, Duda!"</p>
+                    <span class="font-headline text-[10px] tracking-widest text-primary/40 uppercase italic">- paciente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="atendimento" class="py-24 md:py-40 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-start">
+            <div class="w-full md:w-1/2">
+                <h2 class="font-headline text-4xl md:text-6xl text-primary mb-8 tracking-tighter">Informações</h2>
+                <div class="space-y-12">
+                    <div class="flex gap-6 items-start">
+                        <div class="bg-surface-container p-3 md:p-4 text-primary">
+                            <i data-lucide="video" size="20"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-xl text-primary mb-2">100% Online</h4>
+                            <p class="text-secondary leading-relaxed">Atendimento via Google Meet ou WhatsApp, proporcionando conforto e flexibilidade.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div class="bg-surface-container p-3 md:p-4 text-primary">
+                            <i data-lucide="clock" size="20"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-xl text-primary mb-2">Sessões de 50 minutos</h4>
+                            <p class="text-secondary leading-relaxed">Tempo dedicado exclusivamente à sua escuta, com frequência semanal recomendada.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <div class="bg-surface-container p-3 md:p-4 text-primary">
+                            <i data-lucide="shield-check" size="20"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-xl text-primary mb-2">Ambiente Privativo</h4>
+                            <p class="text-secondary leading-relaxed">Fundamental que você esteja em um local calmo e livre de interrupções.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 bg-surface-container-low p-8 md:p-12 torn-paper-card relative overflow-hidden flex flex-col items-center text-center bg-gray-50">
+                <h3 class="font-headline text-2xl md:text-3xl text-primary mb-10 leading-tight">
+                    Se você sente que é o momento de olhar para si com mais cuidado, a terapia pode ser um caminho.
+                </h3>
+                
+                <a href="https://wa.me/5516997277663" target="_blank" class="group relative w-full">
+                    <span class="relative z-10 block w-full bg-primary text-white py-5 font-bold hover:bg-primary-container transition-all text-lg uppercase tracking-widest">
+                        Vamos conversar?
+                    </span>
+                    <svg class="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none overflow-visible opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path d="M2,2 Q50,0 98,2 T98,38 T2,38 T2,2" fill="none" stroke="currentColor" stroke-width="1.5" class="scribble-path text-primary"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Moodboard Section -->
+    <section class="py-24 md:py-32 px-6 bg-surface overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <div class="text-center mb-10">
+                <h2 class="font-headline text-4xl md:text-5xl text-primary tracking-tighter mb-4">Acompanhe pelo Instagram</h2>
+                <p class="text-secondary max-w-2xl mx-auto text-lg italic mt-4">
+                    Um espaço para trocas, reflexões e partilhas sobre auto cuidado.
+                </p>
+            </div>
+
+            <div>
+                <a href="https://www.instagram.com/psi_mariaedu/" target="_blank" class="inline-flex items-center gap-3 text-primary border-b-2 border-primary pb-2 font-headline text-lg hover:text-secondary hover:border-secondary transition-all">
+                    <i data-lucide="instagram" size="20"></i>
+                    @psi_mariaedu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-high w-full py-12 px-6 border-t border-gray-100">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <span class="text-lg font-bold text-primary font-headline">Maria Eduarda S. Martins</span>
+                <p class="text-secondary text-sm tracking-wide">CRP-06/220437 | Maria Eduarda S. Martins © 2024</p>
+            </div>
+            <div class="flex gap-8 items-center">
+                <a href="https://www.instagram.com/psi_mariaedu/" target="_blank" class="text-secondary hover:text-primary transition-colors text-sm tracking-wide flex items-center gap-2">
+                    <i data-lucide="instagram" size="18"></i>
+                    @psi_mariaedu
+                </a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors text-sm tracking-wide">Política de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5516997277663" target="_blank" class="fixed bottom-8 right-8 z-50 flex items-center justify-center bg-primary text-white rounded-full w-16 h-16 shadow-2xl hover:scale-110 transition-transform group">
+        <i data-lucide="message-circle" size="32"></i>
+    </a>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const logo = document.getElementById('logo');
+        const navCta = document.getElementById('nav-cta');
+        const navScribble = document.getElementById('nav-scribble');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelectorAll('.nav-link-underline');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-8');
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'py-4', 'shadow-sm');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-primary');
+                navCta.classList.remove('border-white', 'text-white');
+                navCta.classList.add('border-primary', 'text-primary');
+                navScribble.classList.remove('text-white');
+                navScribble.classList.add('text-primary');
+                menuToggle.classList.remove('text-white');
+                menuToggle.classList.add('text-primary');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white/80', 'text-white');
+                    link.classList.add('text-secondary', 'hover:text-primary');
+                });
+            } else {
+                navbar.classList.add('bg-transparent', 'py-8');
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'py-4', 'shadow-sm');
+                logo.classList.add('text-white');
+                logo.classList.remove('text-primary');
+                navCta.classList.add('border-white', 'text-white');
+                navCta.classList.remove('border-primary', 'text-primary');
+                navScribble.classList.add('text-white');
+                navScribble.classList.remove('text-primary');
+                menuToggle.classList.add('text-white');
+                menuToggle.classList.remove('text-primary');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white/80');
+                    link.classList.remove('text-secondary', 'hover:text-primary');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuClose = document.getElementById('menu-close');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
